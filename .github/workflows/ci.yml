@@ -44,7 +44,7 @@ jobs:
           script: |
             cd /var/www/my-node-app
             git pull origin main
-            docker build -t my-node-app:latest .
-            docker stop my-node-app || true
-            docker rm my-node-app || true
-            docker run -d --name my-node-app --restart unless-stopped -p 3000:3000 my-node-app:latest
+            sudo docker build -t my-node-app:latest .
+            sudo docker stop my-node-app || true
+            sudo docker rm my-node-app || true
+            sudo docker run -d --name my-node-app --restart unless-stopped -p 3000:3000 my-node-app:latest
